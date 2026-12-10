@@ -3638,10 +3638,14 @@
         seed[1] = 'Conciencia';
         seed[2] = 'Cambio';
         seed[3] = 'Respeto';
+        seed[4] = 'Destrucción';
 
         let tickets = Store.get(PIZ_KEY, null);
         if (!Array.isArray(tickets) || tickets.length !== 15) {
           tickets = seed.slice();
+          Store.set(PIZ_KEY, tickets);
+        } else if (tickets[4] === null) {
+          tickets[4] = 'Destrucción';
           Store.set(PIZ_KEY, tickets);
         }
 
