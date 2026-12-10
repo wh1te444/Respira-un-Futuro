@@ -3250,12 +3250,135 @@
           }
 
           const realRows = sortRank(Array.isArray(board) ? board.slice() : []).slice(0, 10);
-          const regionSeed = Array.from(region).reduce((sum, char) => sum + char.charCodeAt(0), 0);
-          const demoBots = [
-            { name: 'EcoReto 01 · BOT DEMO', hits: 7 + (regionSeed % 3), level: 1, time: 310 + (regionSeed % 35) },
-            { name: 'PlanetaVerde · BOT DEMO', hits: 9 + (regionSeed % 3), level: 2, time: 265 + (regionSeed % 40) },
-            { name: 'Guardian 3R · BOT DEMO', hits: 11 + (regionSeed % 3), level: 2, time: 220 + (regionSeed % 45) }
-          ];
+          const demoNamesByRegion = {
+  "Amazonas": [
+    "SelvaViva",
+    "Chachapoyas Eco",
+    "Guardianes del Marañón"
+  ],
+  "Áncash": [
+    "Nevado Azul",
+    "Huascarán Verde",
+    "EcoCordillera"
+  ],
+  "Apurímac": [
+    "Río Limpio",
+    "Andes que Inspiran",
+    "Abancay Recicla"
+  ],
+  "Arequipa": [
+    "Volcán Sostenible",
+    "Sillar Verde",
+    "EcoMistiano"
+  ],
+  "Ayacucho": [
+    "Wari Ecológico",
+    "Huamanga Renace",
+    "Semillas del Sol"
+  ],
+  "Cajamarca": [
+    "Ronda Verde",
+    "Cajamarca Circular",
+    "Guardianes del Cumbe"
+  ],
+  "Callao": [
+    "Puerto Limpio",
+    "Callao Recicla",
+    "Mar de Vida"
+  ],
+  "Cusco": [
+    "Inka Sostenible",
+    "Valle Verde",
+    "Cusco sin Plástico"
+  ],
+  "Huancavelica": [
+    "Mercurio Cero",
+    "Tierra Huancavelicana",
+    "EcoMantaro"
+  ],
+  "Huánuco": [
+    "Bosque de Huánuco",
+    "Pillco Verde",
+    "Río Huallaga Vivo"
+  ],
+  "Ica": [
+    "Dunas Limpias",
+    "Ica Reutiliza",
+    "Oasis Verde"
+  ],
+  "Junín": [
+    "Selva Central Eco",
+    "Mantaro Limpio",
+    "Junín Circular"
+  ],
+  "La Libertad": [
+    "Chan Chan Verde",
+    "Trujillo Recicla",
+    "Costa Responsable"
+  ],
+  "Lambayeque": [
+    "Señor de Sipán Eco",
+    "Lambayeque Limpio",
+    "Chiclayo Sostenible"
+  ],
+  "Loreto": [
+    "Amazonía Viva",
+    "Iquitos Recicla",
+    "Río Itaya Limpio"
+  ],
+  "Madre de Dios": [
+    "Tambopata Verde",
+    "Oro sin Contaminación",
+    "Biodiversidad Viva"
+  ],
+  "Moquegua": [
+    "Ilo Azul",
+    "Moquegua Circular",
+    "Valle del Tambo Eco"
+  ],
+  "Pasco": [
+    "Bosque de Oxapampa",
+    "Pasco Respira",
+    "EcoPozuzo"
+  ],
+  "Piura": [
+    "Manglar Vivo",
+    "Piura sin Plástico",
+    "Talara Sostenible"
+  ],
+  "Puno": [
+    "Titicaca Limpio",
+    "Altiplano Verde",
+    "Puno Recicla"
+  ],
+  "San Martín": [
+    "Tarapoto Renace",
+    "Bosque Alto Mayo",
+    "San Martín Eco"
+  ],
+  "Tacna": [
+    "Tacna Circular",
+    "Héroes del Reciclaje",
+    "Caplina Limpio"
+  ],
+  "Tumbes": [
+    "Manglares de Tumbes",
+    "Tumbes Azul",
+    "Zarumilla Verde"
+  ],
+  "Ucayali": [
+    "Pucallpa Sostenible",
+    "Ucayali Verde",
+    "Yarinacocha Limpia"
+  ]
+};
+          const demoBots = region === 'Lima' ? [] : (demoNamesByRegion[region] || []).map((name, index) => {
+            const seed = Array.from(region + name).reduce((sum, char) => sum + char.charCodeAt(0), 0);
+            const hits = 6 + ((seed * (index + 3)) % 13);
+            const level = hits >= 12 ? 3 : hits >= 8 ? 2 : 1;
+            const time = 145 + ((seed * (index + 5)) % 260);
+            return { name: name + ' · DEMO', hits: hits, level: level, time: time };
+          });
 
           const realHtml = realRows.length
             ? realRows.map((row, idx) => {
