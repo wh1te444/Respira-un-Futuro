@@ -3248,26 +3248,57 @@
             topListEl.innerHTML = '<div class="matte-inner rounded-2xl p-4 text-center f-body text-xs text-green-100/75">Selecciona tu región en el formulario para consultar el Top 10 regional.</div>';
             return;
           }
-          if (!board.length) {
-            topListEl.innerHTML = '<div class="matte-inner rounded-2xl p-4 text-center f-body text-xs text-green-100/75">Todavía no hay jugadores registrados en ' + esc(region) + ' durante este ciclo. ¡Puedes ser el primero!</div>';
-            return;
-          }
-          topListEl.innerHTML = sortRank(board).slice(0, 10).map((row, idx) => {
-            const color = idx === 0 ? 'text-amber-300' : idx === 1 ? 'text-zinc-200' : idx === 2 ? 'text-amber-500' : 'text-green-300';
-            return (
-              '<div class="matte-inner rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">' +
-                '<div class="flex items-center gap-2.5 min-w-0">' +
-                  '<span class="font-bold w-6 ' + color + '">#' + (idx + 1) + '</span>' +
-                  '<span class="f-body font-semibold text-white truncate">' + esc(row.name) + '</span>' +
-                '</div>' +
-                '<div class="flex items-center gap-2.5 shrink-0 tabular-nums">' +
-                  '<span class="font-bold text-green-300">' + row.hits + '/18</span>' +
-                  '<span class="text-lime-200">N' + row.level + '</span>' +
-                  '<span class="text-green-100/70">' + formatMMSS(row.time) + '</span>' +
-                '</div>' +
-              '</div>'
-            );
-          }).join('');
+
+          const realRows = sortRank(Array.isArray(board) ? board.slice() : []).slice(0, 10);
+          const regionSeed = Array.from(region).reduce((sum, char) => sum + char.charCodeAt(0), 0);
+          const demoBots = [
+            { name: 'EcoReto 01 · BOT DEMO', hits: 7 + (regionSeed % 3), level: 1, time: 310 + (regionSeed % 35) },
+            { name: 'PlanetaVerde · BOT DEMO', hits: 9 + (regionSeed % 3), level: 2, time: 265 + (regionSeed % 40) },
+            { name: 'Guardian 3R · BOT DEMO', hits: 11 + (regionSeed % 3), level: 2, time: 220 + (regionSeed % 45) }
+          ];
+
+          const realHtml = realRows.length
+            ? realRows.map((row, idx) => {
+                const color = idx === 0 ? 'text-amber-300' : idx === 1 ? 'text-zinc-200' : idx === 2 ? 'text-amber-500' : 'text-green-300';
+                return (
+                  '<div class="matte-inner rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">' +
+                    '<div class="flex items-center gap-2.5 min-w-0">' +
+                      '<span class="font-bold w-6 ' + color + '">#' + (idx + 1) + '</span>' +
+                      '<span class="f-body font-semibold text-white truncate">' + esc(row.name) + '</span>' +
+                    '</div>' +
+                    '<div class="flex items-center gap-2.5 shrink-0 tabular-nums">' +
+                      '<span class="font-bold text-green-300">' + row.hits + '/18</span>' +
+                      '<span class="text-lime-200">N' + row.level + '</span>' +
+                      '<span class="text-green-100/70">' + formatMMSS(row.time) + '</span>' +
+                    '</div>' +
+                  '</div>'
+                );
+              }).join('')
+            : '<div class="matte-inner rounded-xl p-3 text-center f-body text-xs text-green-100/70">Aún no hay participantes reales en este ciclo. ¡Anímate a jugar!</div>';
+
+          const demoHtml = demoBots.map((bot) =>
+            '<div class="matte-inner rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs border border-dashed border-lime-300/30">' +
+              '<div class="flex items-center gap-2.5 min-w-0">' +
+                '<span class="text-lime-200/70 font-bold">DEMO</span>' +
+                '<span class="f-body font-semibold text-green-100/90 truncate">' + esc(bot.name) + '</span>' +
+              '</div>' +
+              '<div class="flex items-center gap-2.5 shrink-0 tabular-nums">' +
+                '<span class="font-bold text-green-300">' + bot.hits + '/18</span>' +
+                '<span class="text-lime-200">N' + bot.level + '</span>' +
+                '<span class="text-green-100/70">' + formatMMSS(bot.time) + '</span>' +
+              '</div>' +
+            '</div>'
+          ).join('');
+
+          topListEl.innerHTML =
+            '<div class="space-y-2">' + realHtml + '</div>' +
+            '<div class="pt-3 space-y-2">' +
+              '<div class="flex items-center justify-between gap-2 px-1">' +
+                '<span class="text-[10px] font-bold uppercase tracking-wider text-lime-200">Participantes de demostración</span>' +
+                '<span class="text-[10px] text-green-100/55">No cuentan para el Top real</span>' +
+              '</div>' +
+              demoHtml +
+            '</div>';
         }
 
         async function syncLeaderboard() {
