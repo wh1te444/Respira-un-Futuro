@@ -1779,7 +1779,7 @@
                 </span>
                 <h3 class="text-2xl sm:text-3xl font-bold text-white mt-3">Quiz Ecológico</h3>
                 <p class="f-body text-sm text-green-100/80 mt-2 leading-relaxed">
-                  Responde 6 preguntas por nivel. Necesitas al menos 4 aciertos para avanzar al siguiente nivel. El Nivel 3 corre contra 60 segundos y tu tiempo total decide desempates en el Top 10.
+                  Responde 6 preguntas por nivel. Necesitas al menos 4 aciertos para avanzar al siguiente nivel. El Nivel 3 corre contra 40 segundos y tu tiempo total decide desempates en el Top 10.
                 </p>
               </div>
 
@@ -1794,7 +1794,7 @@
                 </div>
                 <div class="matte-inner rounded-2xl p-3">
                   <div class="text-amber-300 font-bold text-sm">Nivel 3</div>
-                  <div class="f-body text-[11px] text-green-100/75 mt-0.5">60 segundos</div>
+                  <div class="f-body text-[11px] text-green-100/75 mt-0.5">40 segundos</div>
                 </div>
               </div>
 
@@ -1835,7 +1835,7 @@
                     Tiempo <strong id="q-total-time" class="text-green-300">00:00</strong>
                   </span>
                   <span id="q-l3-box" class="hidden px-3 py-1.5 rounded-full text-xs font-bold bg-amber-400/20 border border-amber-300/45 text-amber-100 tabular-nums transition">
-                    Nivel 3 · <strong id="q-l3-sec">60s</strong>
+                    Nivel 3 · <strong id="q-l3-sec">40s</strong>
                   </span>
                 </div>
               </div>
@@ -3410,7 +3410,7 @@
         let lvlHits = 0;
         let totalHits = 0;
         let elapsed = 0;
-        let l3Left = 60;
+        let l3Left = 40;
         let clockId = null;
         let answered = false;
 
@@ -3445,8 +3445,8 @@
           lvlHits = 0;
 
           if (lvl === 3) {
-            l3Left = 60;
-            l3SecEl.textContent = '60s';
+            l3Left = 40;
+            l3SecEl.textContent = '40s';
             l3Box.classList.remove('hidden', 'l3-danger');
           } else {
             l3Box.classList.add('hidden');
@@ -3515,7 +3515,7 @@
             interTag.textContent = 'Nivel ' + curLvl + ' superado · ' + lvlHits + '/6';
             interTitle.textContent = 'Desbloqueaste el Nivel ' + (curLvl + 1);
             interDesc.textContent = curLvl === 2
-              ? 'El Nivel 3 activa una cuenta regresiva de 60 segundos. Responde con rapidez y precisión.'
+              ? 'El Nivel 3 activa una cuenta regresiva de 40 segundos. Responde con rapidez y precisión.'
               : 'Buen avance. Mantén al menos 4 aciertos para alcanzar la etapa final.';
             interBtn.textContent = 'Ir al Nivel ' + (curLvl + 1);
             interBtn.onclick = () => startLevel(curLvl + 1);
@@ -3536,7 +3536,7 @@
           endTag.textContent = timeout ? 'Tiempo agotado en Nivel 3' : 'Resultado registrado';
           endTitle.textContent = 'Bien hecho, ' + playerName;
           endDesc.textContent = timeout
-            ? 'Finalizaron los 60 segundos del Nivel 3. Guardando tu resultado...'
+            ? 'Finalizaron los 40 segundos del Nivel 3. Guardando tu resultado...'
             : (curLvl < 3 && lvlHits < 4)
               ? 'Lograste ' + lvlHits + ' de 6 aciertos en el Nivel ' + curLvl + '. Guardando tu resultado...'
               : 'Completaste el desafío. Guardando tu resultado...';
