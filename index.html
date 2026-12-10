@@ -2734,15 +2734,15 @@
             { name: 'Liz', text: 'Qué bonito sería tener nuestras calles siempre limpias.' },
             { name: 'Avi', text: 'Cuidemos nuestro planeta, todavía estamos a tiempo.' }
           ];
-          const showingExamples = items.length === 0;
-          const visibleItems = showingExamples ? examples : items;
-          badgeEl.textContent = showingExamples
-            ? '7 ejemplos'
-            : items.length + (items.length === 1 ? ' opinión' : ' opiniones');
+          const visibleItems = [
+            ...examples.map((c) => ({ ...c, isExample: true })),
+            ...items
+          ];
+          badgeEl.textContent = visibleItems.length + (visibleItems.length === 1 ? ' opinión' : ' opiniones');
           listEl.innerHTML = visibleItems.slice(0, 9).map((c) => {
             const safeName = String(c.name || 'Estudiante');
             const safeText = String(c.text || c.body || '');
-            const time = showingExamples ? 'Comentario de ejemplo' : (c.time || (c.created_at
+            const time = c.isExample ? 'Comentario de ejemplo' : (c.time || (c.created_at
               ? new Intl.DateTimeFormat('es-PE', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(c.created_at))
               : 'Publicado'));
             const initial = esc(safeName.trim().charAt(0).toUpperCase() || 'E');
