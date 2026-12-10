@@ -3251,6 +3251,7 @@
 
           const realRows = sortRank(Array.isArray(board) ? board.slice() : []).slice(0, 10);
           const demoNamesByRegion = {
+            "Lima": ["Camila", "Alex", "Yaritza", "Alexandra", "Nicol", "Liz", "Avi", "Andrea", "Hervin"],
             "Amazonas": ["Valeria Rojas", "Diego Pinedo", "Camila Mori", "Andrés Vela"],
             "Áncash": ["Luciana Salazar", "Mateo Huerta", "Brenda León"],
             "Apurímac": ["Alonso Cárdenas", "Milagros Quispe", "Renato Palomino", "Diana Meza", "Joaquín Soto"],
@@ -3276,7 +3277,7 @@
             "Tumbes": ["Gabriela Dioses", "Pedro Farías"],
             "Ucayali": ["María Fernanda Ríos", "Jhonatan Panduro", "Paola Valles", "Luis Fernando Ruiz"]
           };
-          const demoBots = region === 'Lima' ? [] : (demoNamesByRegion[region] || []).map((name, index) => {
+          const demoBots = (demoNamesByRegion[region] || []).map((name, index) => {
             const seed = Array.from(region + name).reduce((sum, char) => sum + char.charCodeAt(0), 0);
             const hits = 6 + ((seed * (index + 3)) % 13);
             const level = hits >= 12 ? 3 : hits >= 8 ? 2 : 1;
